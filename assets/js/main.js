@@ -175,7 +175,7 @@
     scrollTo(target, { offset: isRow ? -window.innerHeight * 0.3 : 0 });
     if (isRow) setTimeout(() => flashRow(target), 900);
     if (a.dataset.plan) { const sel = $("[data-plan-select]"); sel.value = a.dataset.plan; }
-    history.replaceState(null, "", href === "#top" ? location.pathname : href);
+    try { history.replaceState(null, "", href === "#top" ? location.pathname : href); } catch (err) { /* sandboxed frame */ }
   }));
   // dropdown on touch
   const dropToggle = $(".nav__droptoggle");
