@@ -4,7 +4,7 @@
 window.KINORA_PROJECTS = [
   {
     id: "ivory", title: "Ivory", type: "Bridal film", cat: "wedding", shape: "port",
-    ratio: "9:16 vertical", dur: "0:52", hero: true, caption: "Bridal film",
+    ratio: "9:16 vertical", dur: "0:50", hero: true, caption: "Bridal film",
     role: "Edit, grade, restoration",
     blurb: "A slow, luminous bridal portrait cut to breath and lace. Graded for soft ivory tones and rebuilt from a compressed phone copy into crisp full HD."
   },
@@ -16,7 +16,7 @@ window.KINORA_PROJECTS = [
   },
   {
     id: "reception", title: "Golden Reception", type: "Event recap", cat: "event", shape: "port",
-    ratio: "9:16 vertical", dur: "1:06", hero: true, caption: "Reception night",
+    ratio: "9:16 vertical", dur: "1:00", hero: true, caption: "Reception night",
     role: "Recap edit, restoration, audio",
     blurb: "Chandeliers, haze and a dance floor that never emptied. Restored from a heavily compressed 360p file and cut to the beat of the night."
   },
