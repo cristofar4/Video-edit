@@ -19,6 +19,8 @@
   const hasGSAP = typeof window.gsap !== "undefined";
   const V = (id, kind) => kind === "loop" ? `assets/video/loop/${id}.mp4` : kind === "poster" ? `assets/video/poster/${id}.webp` : `assets/video/${id}.mp4`;
   if (reduced) document.documentElement.classList.add("reduced");
+  if (!hasGSAP) document.documentElement.classList.add("no-anim"); // animation library missing: show everything at rest
+  if (!hasGSAP || reduced) $$("[data-count-to]").forEach((el) => { el.textContent = el.dataset.countTo; });
 
   const pad = (n, l = 2) => String(Math.floor(n)).padStart(l, "0");
   const tc = (sec, fps = 24) => {

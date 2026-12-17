@@ -593,7 +593,7 @@ input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- reveal helpers ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(26px); }
-.reduced [data-reveal] { opacity: 1 !important; transform: none !important; }
+.reduced [data-reveal], .no-anim [data-reveal] { opacity: 1 !important; transform: none !important; }
 html:not(.js) .loader { display: none; }
 html:not(.js) body.is-loading { overflow: auto; }
 html:not(.js) .hero__img[data-hero-img="0"] { opacity: 1; }
