@@ -94,7 +94,7 @@
     reelBar.style.width = `${100 / n}%`;
     reelBar.style.transform = `translateX(${reel.i * 100}%)`;
     reelCount.textContent = `${pad(reel.i + 1)} / ${pad(n)}`;
-    reelCards.forEach((c, k) => c.classList.toggle("is-current", k === reel.i));
+    reelCards.forEach((c, k) => { c.classList.toggle("is-current", k === reel.i); c.classList.toggle("is-past", k < reel.i); });
   };
   const reelAuto = () => { clearInterval(reel.timer); if (!reduced) reel.timer = setInterval(() => setReel(reel.i >= maxI() ? 0 : reel.i + 1), 4200); };
   $("[data-reel-next]").addEventListener("click", () => { setReel(reel.i >= maxI() ? 0 : reel.i + 1); reelAuto(); });
@@ -688,7 +688,7 @@
     tl.from(".hero__title .line > span", { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.09 }, 0.15)
       .to(".hero [data-reveal]", { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.35)
       .from(".nav__bar", { y: -30, opacity: 0, duration: 1, ease: "expo.out" }, 0.3)
-      .from(".rcard", { x: 120, opacity: 0, duration: 1.3, ease: "expo.out", stagger: 0.07 }, 0.45)
+      .from(".rcard", { x: 120, opacity: 0, duration: 1.3, ease: "expo.out", stagger: 0.07, clearProps: "opacity,transform" }, 0.45)
       .from(".reel__controls, .hero__hud, .hero__frame i", { opacity: 0, duration: 1, stagger: 0.05 }, 0.8);
   };
 
