@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KINORA · Video Editing Studio</title>
+  <meta name="claude:search" content="A dark, cinematic website for KINORA, a video editing studio. Visitors watch a reel of edited clips, filter a portfolio, drag a before and after slider on restored footage, read services, plans and FAQ, and send a project brief. It resembles a premium creative agency or film studio portfolio site.">
+  <meta name="description" content="KINORA is a video editing studio for wedding films, music videos, brand stories and social cuts. Edited, color graded and restored to full HD, even when your footage came through WhatsApp.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="KINORA · Video Editing Studio">
+  <meta property="og:description" content="We turn raw footage into cinematic stories. Editing, color grading, sound design and video restoration.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolagegrotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero_editor.webp" as="image">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- LOADER: renders like a timeline export -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__top"></div>
+    <div class="loader__bottom"></div>
+    <div class="loader__inner">
+      <div class="loader__brand">
+        <span class="loader__mark"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg></span>
+        <span class="loader__word" data-loader-word>KINORA</span>
+      </div>
+      <div class="loader__meta">
+        <span>Rendering preview</span>
+        <span class="loader__tc" data-loader-tc>00:00:00:00</span>
+      </div>
+      <div class="loader__bar"><i data-loader-bar></i></div>
+      <div class="loader__frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 40 40">
+      <rect x="6" y="5" width="7" height="30" rx="1.5" fill="currentColor"/>
+      <path d="M15.5 20 L30 5.5 H36 L21.5 20 Z" fill="currentColor"/>
+      <path d="M21.5 22.5 L34.5 35 H28 L18.6 25.6 Z" fill="currentColor"/>
+      <circle cx="33.5" cy="20.5" r="2.6" fill="#ff5a36"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="nav__logo" href="#top" data-link aria-label="KINORA home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span>KINORA</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <span class="nav__pill" aria-hidden="true"></span>
+        <a href="#work" data-link data-spy="work">Our Work</a>
+        <div class="nav__drop">
+          <a href="#services" data-link data-spy="services" class="nav__droptoggle" aria-haspopup="true">Services <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <div class="nav__menu" role="menu">
+            <a href="#svc-wedding" data-link role="menuitem"><b>01</b> Wedding Films</a>
+            <a href="#svc-music" data-link role="menuitem"><b>02</b> Music Videos</a>
+            <a href="#svc-event" data-link role="menuitem"><b>03</b> Event Recaps</a>
+            <a href="#svc-grade" data-link role="menuitem"><b>04</b> Color Grading</a>
+            <a href="#svc-sound" data-link role="menuitem"><b>05</b> Sound Design</a>
+            <a href="#svc-social" data-link role="menuitem"><b>06</b> Social Cuts</a>
+            <a href="#restore" data-link role="menuitem" class="nav__menuhl"><b>✦</b> Video Restoration</a>
+          </div>
+        </div>
+        <a href="#restore" data-link data-spy="restore">Restore</a>
+        <a href="#process" data-link data-spy="process">Process</a>
+        <a href="#studio" data-link data-spy="studio">Studio</a>
+        <a href="#plans" data-link data-spy="plans">Plans</a>
+        <a href="#faq" data-link data-spy="faq">FAQ</a>
+      </nav>
+      <a class="btn btn--white nav__cta" href="#contact" data-link data-magnetic>Book a Call</a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <div class="mmenu__inner">
+      <a href="#top" data-link><span>00</span>Intro</a>
+      <a href="#work" data-link><span>01</span>Our Work</a>
+      <a href="#services" data-link><span>02</span>Services</a>
+      <a href="#restore" data-link><span>03</span>Restore</a>
+      <a href="#process" data-link><span>04</span>Process</a>
+      <a href="#studio" data-link><span>05</span>Studio</a>
+      <a href="#plans" data-link><span>06</span>Plans</a>
+      <a href="#faq" data-link><span>07</span>FAQ</a>
+      <a href="#contact" data-link><span>08</span>Contact</a>
+    </div>
+    <div class="mmenu__foot"><span class="rec"><i></i>Available for new projects</span></div>
+  </div>
+
+  <main id="smooth">
+
+    <!-- HERO -->
+    <section class="hero" id="top" data-section="Intro">
+      <div class="hero__bg" aria-hidden="true">
+        <img class="hero__img" src="assets/img/hero_editor.webp" alt="" data-hero-img="0" fetchpriority="high">
+        <img class="hero__img" src="assets/img/hero_set.webp" alt="" data-hero-img="1" loading="lazy">
+        <img class="hero__img" src="assets/img/hero_timeline.webp" alt="" data-hero-img="2" loading="lazy">
+        <div class="hero__shade"></div>
+        <div class="hero__frame"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker" data-reveal>Every cut. Crafted to be felt.</p>
+        <h1 class="hero__title">
+          <span class="line"><span>We turn raw footage</span></span>
+          <span class="line"><span>into <span class="brace">{<span class="brace__word" data-typer>cinematic</span><i class="brace__caret"></i>}</span></span></span>
+          <span class="line"><span>stories.</span></span>
+        </h1>
+        <p class="hero__sub" data-reveal>Wedding films, music videos, brand stories and social cuts. Edited, color graded and restored to a quality your audience can feel, even when the footage arrived through WhatsApp.</p>
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--white" href="#contact" data-link data-magnetic>Book a Call</a>
+          <a class="btn btn--ghost" href="#work" data-link data-magnetic>View Our Work</a>
+        </div>
+      </div>
+
+      <div class="hero__reel">
+        <div class="reel" data-reel>
+          <div class="reel__track" data-reel-track></div>
+        </div>
+        <div class="reel__controls">
+          <button class="circle" data-reel-prev aria-label="Previous project"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+          <button class="circle" data-reel-next aria-label="Next project"><svg><use href="#i-arrow"/></svg></button>
+          <div class="reel__progress"><i data-reel-bar></i></div>
+          <span class="reel__count mono" data-reel-count>01 / 06</span>
+        </div>
+      </div>
+
+      <div class="hero__hud" aria-hidden="true">
+        <span class="rec"><i></i>REC <b class="mono" data-live-tc>00:00:00:00</b></span>
+        <span class="hero__scroll">Scroll to explore <i></i></span>
+        <span class="mono hero__spec">1080p · 4K · 24 fps</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__row" data-marquee>
+        <span>Wedding Films</span><b>✦</b><span>Music Videos</span><b>✦</b><span>Brand Stories</span><b>✦</b><span>Color Grading</span><b>✦</b><span>Sound Design</span><b>✦</b><span>Video Restoration</span><b>✦</b><span>Social Cuts</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- WORK -->
+    <section class="section work" id="work" data-section="Work">
+      <div class="wrap">
+        <div class="shead">
+          <p class="eyebrow"><span class="mono">(01)</span> Selected work</p>
+          <h2 class="stitle" data-split>Footage in. <em>Feeling</em> out.</h2>
+          <p class="slead" data-reveal>A cut from every corner of what we do. Hover a project to scrub its timeline, click to watch it in full HD.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter projects" data-reveal>
+          <button class="chip is-on" data-filter="all" role="tab" aria-selected="true">All <sup data-count="all"></sup></button>
+          <button class="chip" data-filter="wedding" role="tab">Weddings <sup data-count="wedding"></sup></button>
+          <button class="chip" data-filter="event" role="tab">Events <sup data-count="event"></sup></button>
+          <button class="chip" data-filter="cinematic" role="tab">Cinematic <sup data-count="cinematic"></sup></button>
+          <button class="chip" data-filter="music" role="tab">Music <sup data-count="music"></sup></button>
+          <button class="chip" data-filter="social" role="tab">Social <sup data-count="social"></sup></button>
+          <button class="chip" data-filter="edit" role="tab">Edits <sup data-count="edit"></sup></button>
+        </div>
+        <div class="grid" data-grid></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services" data-section="Services">
+      <div class="wrap">
+        <div class="shead shead--split">
+          <div>
+            <p class="eyebrow"><span class="mono">(02)</span> What we do</p>
+            <h2 class="stitle" data-split>Six crafts. One <em>obsession</em>.</h2>
+          </div>
+          <p class="slead" data-reveal>Whatever you shot, on whatever you shot it with, we shape it into a story with rhythm, color and sound that hold attention from the first frame to the last.</p>
+        </div>
+        <ol class="svc" data-svc>
+          <li class="svc__row" id="svc-wedding" data-img="assets/img/svc_wedding.webp" data-type="Wedding">
+            <span class="svc__no mono">01</span>
+            <h3 class="svc__name">Wedding Films</h3>
+            <p class="svc__desc">Vows, laughter and the quiet glances in between, shaped into a film you will want to watch on every anniversary.</p>
+            <ul class="svc__tags"><li>Highlight film</li><li>Full ceremony</li><li>Same day edit</li></ul>
+            <img class="svc__thumb" src="assets/img/svc_wedding.webp" alt="Bride holding a white bouquet in soft window light" loading="lazy">
+          </li>
+          <li class="svc__row" id="svc-music" data-img="assets/img/svc_music.webp" data-type="Music video">
+            <span class="svc__no mono">02</span>
+            <h3 class="svc__name">Music Videos</h3>
+            <p class="svc__desc">Rhythm first editing, bold transitions and grades that match the energy of the record.</p>
+            <ul class="svc__tags"><li>Performance</li><li>Narrative</li><li>Visualizers</li></ul>
+            <img class="svc__thumb" src="assets/img/svc_music.webp" alt="Singer performing on stage through haze and colored lights" loading="lazy">
+          </li>
+          <li class="svc__row" id="svc-event" data-img="assets/img/svc_event.webp" data-type="Event">
+            <span class="svc__no mono">03</span>
+            <h3 class="svc__name">Event Recaps</h3>
+            <p class="svc__desc">Concerts, receptions, launches and parties condensed into a recap that feels like being there again.</p>
+            <ul class="svc__tags"><li>Recaps</li><li>Teasers</li><li>Aftermovies</li></ul>
+            <img class="svc__thumb" src="assets/img/svc_event.webp" alt="DJ hands on a glowing mixer in purple light" loading="lazy">
+          </li>
+          <li class="svc__row" id="svc-grade" data-img="assets/img/svc_grade.webp" data-type="Color grading">
+            <span class="svc__no mono">04</span>
+            <h3 class="svc__name">Color Grading</h3>
+            <p class="svc__desc">Cinematic looks, true skin tones and perfect consistency from shot to shot, graded in DaVinci Resolve.</p>
+            <ul class="svc__tags"><li>Look design</li><li>Shot matching</li><li>HDR ready</li></ul>
+            <img class="svc__thumb" src="assets/img/svc_grade.webp" alt="Editing timeline and audio waveform on a curved monitor" loading="lazy">
+          </li>
+          <li class="svc__row" id="svc-sound" data-img="assets/img/svc_sound.webp" data-type="Sound design">
+            <span class="svc__no mono">05</span>
+            <h3 class="svc__name">Sound Design</h3>
+            <p class="svc__desc">Clean dialogue, balanced music and the subtle effects that make every single cut land.</p>
+            <ul class="svc__tags"><li>Mixing</li><li>Dialogue cleanup</li><li>Foley</li></ul>
+            <img class="svc__thumb" src="assets/img/svc_sound.webp" alt="Studio microphone in a dark recording room" loading="lazy">
+          </li>
+          <li class="svc__row" id="svc-social" data-img="assets/img/hero_timeline.webp" data-type="Social cuts">
+            <span class="svc__no mono">06</span>
+            <h3 class="svc__name">Social Cuts</h3>
+            <p class="svc__desc">Vertical edits with strong hooks, clean captions and pacing built for Reels, TikTok and Shorts.</p>
+            <ul class="svc__tags"><li>9:16 edits</li><li>Captions</li><li>Hooks</li></ul>
+            <img class="svc__thumb" src="assets/img/hero_timeline.webp" alt="Colorful video editing timeline on screen" loading="lazy">
+          </li>
+        </ol>
+      </div>
+      <div class="svc__float" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- RESTORE -->
+    <section class="section restore" id="restore" data-section="Restore">
+      <div class="wrap restore__wrap">
+        <div class="restore__copy">
+          <p class="eyebrow"><span class="mono">(03)</span> Restore</p>
+          <h2 class="stitle" data-split>Your WhatsApp copy is not the <em>final copy</em>.</h2>
+          <p class="slead" data-reveal>Messaging apps crush every video you send. We rebuild it: compression blocks cleaned, noise calmed, edges sharpened, color recovered and sound leveled, then delivered back to you in crisp full HD.</p>
+          <ul class="restore__list" data-reveal>
+            <li><svg><use href="#i-check"/></svg>Up to 3x sharper resolution</li>
+            <li><svg><use href="#i-check"/></svg>Compression and noise cleanup</li>
+            <li><svg><use href="#i-check"/></svg>Color and contrast recovery</li>
+            <li><svg><use href="#i-check"/></svg>Loudness leveled for every platform</li>
+            <li><svg><use href="#i-check"/></svg>Unwanted text and overlays removed from footage you own</li>
+          </ul>
+          <div class="restore__stats" data-reveal>
+            <div><b class="mono"><span data-count-to="576">0</span>p</b><span>As received</span></div>
+            <svg class="restore__arrow"><use href="#i-arrow"/></svg>
+            <div><b class="mono"><span data-count-to="1080">0</span>p</b><span>Delivered</span></div>
+          </div>
+        </div>
+        <div class="ba" data-ba data-cursor="Drag">
+          <video class="ba__after" data-ba-after muted loop playsinline preload="none" poster="assets/video/poster/restore_after.webp"><source data-src="assets/video/restore_after.mp4" type="video/mp4"></video>
+          <div class="ba__before" data-ba-before>
+            <video muted loop playsinline preload="none" poster="assets/video/poster/restore_before.webp"><source data-src="assets/video/restore_before.mp4" type="video/mp4"></video>
+          </div>
+          <div class="ba__handle" data-ba-handle><span><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></div>
+          <span class="ba__tag ba__tag--l mono">As received · 576p</span>
+          <span class="ba__tag ba__tag--r mono">Restored · 1080p</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section process" id="process" data-section="Process">
+      <div class="process__pin" data-process>
+        <div class="wrap">
+          <div class="shead shead--split">
+            <div>
+              <p class="eyebrow"><span class="mono">(04)</span> How it works</p>
+              <h2 class="stitle" data-split>From raw footage to final <em>render</em>.</h2>
+            </div>
+            <div class="tl" aria-hidden="true">
+              <div class="tl__ruler mono"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+              <div class="tl__track"><span class="tl__label mono">V2</span><i style="--x:8%;--w:18%" data-tl="1"></i><i style="--x:52%;--w:22%" data-tl="3"></i></div>
+              <div class="tl__track"><span class="tl__label mono">V1</span><i style="--x:0%;--w:30%" data-tl="0"></i><i style="--x:31%;--w:26%" data-tl="1"></i><i style="--x:58%;--w:41%" data-tl="2"></i></div>
+              <div class="tl__track tl__track--a"><span class="tl__label mono">A1</span><i style="--x:0%;--w:99%" data-tl="2"></i></div>
+              <div class="tl__head" data-tl-head><b class="mono" data-tl-tc>00:00:00:00</b></div>
+            </div>
+          </div>
+          <div class="steps">
+            <article class="step" data-step>
+              <span class="step__no mono">01</span>
+              <h3>Send your footage</h3>
+              <p>Share a Google Drive, a WeTransfer or even a WhatsApp file. Tell us the story, the mood and the deadline.</p>
+            </article>
+            <article class="step" data-step>
+              <span class="step__no mono">02</span>
+              <h3>First cut in 72 hours</h3>
+              <p>We assemble the story, pick the music and send you a private preview link to review.</p>
+            </article>
+            <article class="step" data-step>
+              <span class="step__no mono">03</span>
+              <h3>Polish and perfect</h3>
+              <p>Color grading, sound design, titles and motion. Two full rounds of revisions included.</p>
+            </article>
+            <article class="step" data-step>
+              <span class="step__no mono">04</span>
+              <h3>Delivered everywhere</h3>
+              <p>Master files in 4K or full HD, plus vertical and square versions ready for every platform.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="section studio" id="studio" data-section="Studio">
+      <div class="wrap studio__wrap">
+        <div class="studio__copy">
+          <p class="eyebrow"><span class="mono">(05)</span> The studio</p>
+          <h2 class="stitle" data-split>Editors first. <em>Storytellers</em> always.</h2>
+          <p class="slead" data-reveal>KINORA is named after the Kinora, an 1890s hand cranked viewer that let people hold moving pictures in their hands for the very first time. We still work that way: frame by frame, by hand, until the story moves you.</p>
+          <div class="stats">
+            <div class="stat" data-reveal><b><span data-count-to="4">0</span>K</b><span>Master delivery</span></div>
+            <div class="stat" data-reveal><b><span data-count-to="72">0</span>h</b><span>First cut turnaround</span></div>
+            <div class="stat" data-reveal><b><span data-count-to="2">0</span></b><span>Revision rounds included</span></div>
+            <div class="stat" data-reveal><b><span data-count-to="3">0</span></b><span>Formats per project</span></div>
+          </div>
+          <div class="tools" data-reveal>
+            <span>Premiere Pro</span><span>DaVinci Resolve</span><span>After Effects</span><span>Final Cut Pro</span><span>Audition</span>
+          </div>
+        </div>
+        <div class="studio__media">
+          <figure class="ph ph--a" data-parallax="-8"><img src="assets/img/studio_desk.webp" alt="Editing desk at night with two glowing monitors" loading="lazy"></figure>
+          <figure class="ph ph--b" data-parallax="10"><img src="assets/img/studio_hands.webp" alt="Hands holding a cinema camera" loading="lazy"></figure>
+          <figure class="ph ph--c" data-parallax="16"><img src="assets/img/studio_slate.webp" alt="Digital clapperboard held up on a film set" loading="lazy"></figure>
+          <div class="studio__badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#circ">FRAME BY FRAME ✦ CUT BY CUT ✦ FRAME BY FRAME ✦ </textPath></text></svg>
+            <svg class="studio__badgemark" viewBox="0 0 40 40"><use href="#logo-mark"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="section plans" id="plans" data-section="Plans">
+      <div class="wrap">
+        <div class="shead shead--center">
+          <p class="eyebrow"><span class="mono">(06)</span> Plans</p>
+          <h2 class="stitle" data-split>Pick your cut. We handle <em>the rest</em>.</h2>
+          <p class="slead" data-reveal>Every project is quoted to fit the story. Tell us what you need and get a clear price within 24 hours.</p>
+        </div>
+        <div class="cards">
+          <article class="plan" data-tilt>
+            <p class="plan__tag mono">For creators</p>
+            <h3>Social Cut</h3>
+            <p class="plan__lead">Short, sharp edits for creators and brands who post often.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Up to 60 seconds</li>
+              <li><svg><use href="#i-check"/></svg>Vertical 9:16 edit</li>
+              <li><svg><use href="#i-check"/></svg>Captions and a strong hook</li>
+              <li><svg><use href="#i-check"/></svg>Color correction</li>
+              <li><svg><use href="#i-check"/></svg>48 hour delivery</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact" data-link data-plan="Social Cut">Get a quote</a>
+          </article>
+          <article class="plan plan--hot" data-tilt>
+            <span class="plan__badge mono">Most booked</span>
+            <p class="plan__tag mono">For moments</p>
+            <h3>Signature Film</h3>
+            <p class="plan__lead">Weddings, events and music videos told like cinema.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Up to a 5 minute film</li>
+              <li><svg><use href="#i-check"/></svg>Story edit and music sync</li>
+              <li><svg><use href="#i-check"/></svg>Cinematic color grade</li>
+              <li><svg><use href="#i-check"/></svg>Sound design and mixing</li>
+              <li><svg><use href="#i-check"/></svg>Footage restoration</li>
+              <li><svg><use href="#i-check"/></svg>Three delivery formats</li>
+            </ul>
+            <a class="btn btn--white" href="#contact" data-link data-plan="Signature Film">Get a quote</a>
+          </article>
+          <article class="plan" data-tilt>
+            <p class="plan__tag mono">For brands</p>
+            <h3>Studio Partner</h3>
+            <p class="plan__lead">A dedicated editing team for brands and agencies with ongoing content.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Monthly content plan</li>
+              <li><svg><use href="#i-check"/></svg>Dedicated editor</li>
+              <li><svg><use href="#i-check"/></svg>Priority turnaround</li>
+              <li><svg><use href="#i-check"/></svg>Brand style templates</li>
+              <li><svg><use href="#i-check"/></svg>Revisions within scope</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact" data-link data-plan="Studio Partner">Get a quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" data-section="FAQ">
+      <div class="wrap faq__wrap">
+        <div class="faq__head">
+          <p class="eyebrow"><span class="mono">(07)</span> Questions</p>
+          <h2 class="stitle" data-split>Good to <em>know</em>.</h2>
+          <p class="slead" data-reveal>Still curious? Book a call and ask us anything about your project.</p>
+          <a class="btn btn--white" href="#contact" data-link data-magnetic>Book a Call</a>
+        </div>
+        <div class="faq__list" data-faq>
+          <details class="qa" open>
+            <summary>How fast will I get my video?<svg><use href="#i-plus"/></svg></summary>
+            <div class="qa__a"><p>Social cuts are usually ready in 48 hours. Films and music videos get a first cut within 72 hours, and final delivery depends on how many revisions you need.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Can you really fix footage sent over WhatsApp?<svg><use href="#i-plus"/></svg></summary>
+            <div class="qa__a"><p>Yes. We clean compression artifacts, reduce noise, sharpen detail, recover color and upscale to full HD. Original camera files will always look best, so send those whenever you have them.</p></div>
+          </details>
+          <details class="qa">
+            <summary>How do I send my footage?<svg><use href="#i-plus"/></svg></summary>
+            <div class="qa__a"><p>Google Drive, Dropbox, WeTransfer or a private upload link we share with you. Short clips can come straight through WhatsApp.</p></div>
+          </details>
+          <details class="qa">
+            <summary>How many revisions do I get?<svg><use href="#i-plus"/></svg></summary>
+            <div class="qa__a"><p>Two full rounds are included on every project. Extra rounds are quoted upfront, never as a surprise.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Do you add music, captions and titles?<svg><use href="#i-plus"/></svg></summary>
+            <div class="qa__a"><p>Yes. We source music licensed for your platform and design captions, titles and lower thirds that match your style.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Who owns the final video?<svg><use href="#i-plus"/></svg></summary>
+            <div class="qa__a"><p>You do. Once the project is paid in full, the final files are yours to post, share and keep forever.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" data-section="Contact">
+      <div class="contact__bg" aria-hidden="true"><img src="assets/img/cta_projector.webp" alt="" loading="lazy"></div>
+      <div class="wrap contact__wrap">
+        <div class="contact__copy">
+          <p class="eyebrow"><span class="mono">(08)</span> Start a project</p>
+          <h2 class="stitle stitle--xl" data-split>Let's make something they <em>replay</em>.</h2>
+          <p class="slead" data-reveal>Tell us about your story. We reply within one business day with ideas, a timeline and a clear quote.</p>
+          <div class="contact__direct" data-reveal>
+            <a href="#" data-email class="contact__line"><span class="mono">Email</span><b data-email-text>hello@kinora.studio</b></a>
+            <a href="#" data-whatsapp class="contact__line"><span class="mono">WhatsApp</span><b>Chat with an editor</b></a>
+          </div>
+        </div>
+        <form class="form" data-form novalidate>
+          <div class="form__row">
+            <label class="field"><span>Your name</span><input id="fname" name="name" autocomplete="name" required placeholder="Ada Obi"></label>
+            <label class="field"><span>Email or WhatsApp</span><input id="fcontact" name="contact" required placeholder="you@email.com"></label>
+          </div>
+          <fieldset class="field">
+            <legend>Project type</legend>
+            <div class="pick" data-pick>
+              <label><input id="ftype1" type="radio" name="type" value="Wedding" checked><span>Wedding</span></label>
+              <label><input id="ftype2" type="radio" name="type" value="Music video"><span>Music video</span></label>
+              <label><input id="ftype3" type="radio" name="type" value="Event"><span>Event</span></label>
+              <label><input id="ftype4" type="radio" name="type" value="Brand film"><span>Brand film</span></label>
+              <label><input id="ftype5" type="radio" name="type" value="Social cuts"><span>Social cuts</span></label>
+              <label><input id="ftype6" type="radio" name="type" value="Restoration"><span>Restoration</span></label>
+            </div>
+          </fieldset>
+          <div class="form__row">
+            <label class="field"><span>Plan</span>
+              <select id="fplan" name="plan" data-plan-select>
+                <option>Not sure yet</option><option>Social Cut</option><option>Signature Film</option><option>Studio Partner</option>
+              </select>
+            </label>
+            <label class="field"><span>Deadline</span><input id="fdeadline" type="date" name="deadline"></label>
+          </div>
+          <label class="field"><span>Tell us the story</span><textarea id="fmessage" name="message" rows="3" placeholder="What happened, who is it for, and how should it feel?"></textarea></label>
+          <div class="drop" data-drop data-cursor="Drop">
+            <input type="file" accept="video/*" data-drop-input aria-label="Choose a sample clip">
+            <div class="drop__idle">
+              <svg><use href="#i-upload"/></svg>
+              <p><b>Drop a sample clip</b> for a free quality check</p>
+              <small>Nothing is uploaded. We read it right in your browser.</small>
+            </div>
+            <div class="drop__result" data-drop-result hidden>
+              <video muted playsinline data-drop-video></video>
+              <div class="drop__meta">
+                <p class="drop__name" data-drop-name></p>
+                <dl>
+                  <div><dt>Resolution</dt><dd data-m="res"></dd></div>
+                  <div><dt>Duration</dt><dd data-m="dur"></dd></div>
+                  <div><dt>File size</dt><dd data-m="size"></dd></div>
+                  <div><dt>Bitrate</dt><dd data-m="rate"></dd></div>
+                </dl>
+                <p class="drop__verdict" data-drop-verdict></p>
+              </div>
+            </div>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--white btn--lg" type="submit" data-magnetic>Send project brief <svg><use href="#i-arrow"/></svg></button>
+            <p class="form__note" data-form-note>Opens your email app with everything filled in.</p>
+            <button class="form__copy" type="button" data-copy-brief hidden>Copy brief</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__col">
+          <p class="eyebrow">Explore</p>
+          <a href="#top" data-link>Intro</a><a href="#work" data-link>Our Work</a><a href="#services" data-link>Services</a><a href="#restore" data-link>Restore</a><a href="#process" data-link>Process</a>
+        </div>
+        <div class="footer__col">
+          <p class="eyebrow">Studio</p>
+          <a href="#studio" data-link>About</a><a href="#plans" data-link>Plans</a><a href="#faq" data-link>FAQ</a><a href="#contact" data-link>Contact</a>
+        </div>
+        <div class="footer__col">
+          <p class="eyebrow">Follow</p>
+          <a href="#" data-social="instagram">Instagram</a><a href="#" data-social="tiktok">TikTok</a><a href="#" data-social="youtube">YouTube</a><a href="#" data-social="x">X</a>
+        </div>
+        <div class="footer__col footer__col--cta">
+          <p class="eyebrow">Have footage waiting?</p>
+          <a class="btn btn--white" href="#contact" data-link data-magnetic>Book a Call</a>
+          <button class="footer__top-btn" data-totop>Back to top <svg style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">
+        <video muted loop playsinline autoplay preload="none" poster="assets/video/poster/footer.webp"><source data-src="assets/video/footer.mp4" type="video/mp4"></video>
+        <div class="footer__mask"><span>KINORA</span></div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> KINORA Studio. All rights reserved.</span>
+        <span class="rec"><i></i>Crafted frame by frame</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCENE NAVIGATOR: the page as an edit timeline -->
+  <nav class="scenes" aria-label="Page timeline" data-scenes>
+    <span class="scenes__tc mono" data-scenes-tc>00:00:00:00</span>
+    <div class="scenes__track" data-scenes-track></div>
+  </nav>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" data-lb aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project player">
+    <div class="lb__backdrop" data-lb-close></div>
+    <div class="lb__panel">
+      <button class="lb__close circle" data-lb-close aria-label="Close player"><svg><use href="#i-close"/></svg></button>
+      <div class="lb__stage"><video data-lb-video controls playsinline preload="metadata"></video></div>
+      <aside class="lb__info">
+        <p class="eyebrow mono" data-lb-type></p>
+        <h3 data-lb-title></h3>
+        <p data-lb-blurb></p>
+        <dl class="lb__specs">
+          <div><dt>Format</dt><dd data-lb-ratio></dd></div>
+          <div><dt>Runtime</dt><dd data-lb-dur></dd></div>
+          <div><dt>Delivery</dt><dd>1080p · H.264</dd></div>
+          <div><dt>Our part</dt><dd data-lb-role></dd></div>
+        </dl>
+        <div class="lb__nav">
+          <button class="circle" data-lb-prev aria-label="Previous project"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+          <button class="circle" data-lb-next aria-label="Next project"><svg><use href="#i-arrow"/></svg></button>
+          <a class="btn btn--white" href="#contact" data-link data-lb-cta>Start a project like this</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
